@@ -126,3 +126,12 @@ Setelah menjalankan `php artisan migrate:fresh --seed`, akun berikut otomatis te
 - [Blueprint Sistem](docs/blueprint.md)
 - [Arsitektur, State Machine & Immutability](docs/architecture.md)
 - [Skema Database](docs/database-schema.md)
+
+---
+
+## Developer
+
+- **Nama**: Nanggala Yuda Pratama
+- **Instagram**: [@anggaayudapp](https://www.instagram.com/anggaayudapp)
+- **WhatsApp**: [+62 812-3254-1973](https://wa.me/6281232541973)
+- **GitHub**: [nanggalayudap](https://github.com/nanggalayudap)
