@@ -13,16 +13,19 @@
         <p class="text-xs text-zinc-500 mt-0.5">{{ $invoice->type->label() }} · Perjanjian <a href="{{ route('agreements.show', $invoice->agreement) }}" class="font-mono text-[#0F766E] hover:underline">{{ $invoice->agreement->agreement_number }}</a></p>
     </div>
 
-    @can('manage', $invoice)
-        <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2">
+        <a href="{{ route('invoices.pdf', $invoice) }}" class="px-3.5 py-2 border border-zinc-300 text-zinc-700 text-xs font-medium rounded-md hover:bg-zinc-50">
+            Ekspor PDF
+        </a>
+        @can('manage', $invoice)
             @if ($invoice->status === \App\Shared\Enums\InvoiceStatus::Draft)
                 <form method="POST" action="{{ route('invoices.issue', $invoice) }}">
                     @csrf
                     <button type="submit" class="px-3.5 py-2 bg-[#0F766E] text-white text-xs font-medium rounded-md">Terbitkan Invoice</button>
                 </form>
             @endif
-        </div>
-    @endcan
+        @endcan
+    </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -75,6 +78,17 @@
     </div>
 
     <div class="space-y-5">
+        <div class="bg-white border border-zinc-200 rounded-md p-4">
+            <h2 class="text-sm font-semibold text-zinc-900 mb-2">QR Verifikasi Invoice</h2>
+            <div class="flex items-center gap-4">
+                <img src="{{ $qrDataUri }}" alt="QR Verifikasi {{ $invoice->invoice_number }}" class="w-24 h-24 border border-zinc-200 rounded p-1 bg-white">
+                <div class="text-xs text-zinc-600 space-y-1.5">
+                    <p>Pindai QR untuk memverifikasi keaslian dan status invoice ini.</p>
+                    <a href="{{ $verificationUrl }}" target="_blank" class="inline-block text-[#0F766E] font-medium hover:underline">Buka Halaman Verifikasi</a>
+                </div>
+            </div>
+        </div>
+
         @if (!in_array($invoice->status, [\App\Shared\Enums\InvoiceStatus::Draft, \App\Shared\Enums\InvoiceStatus::Paid, \App\Shared\Enums\InvoiceStatus::Void]))
             @can('recordPayment', $invoice)
                 <div class="bg-white border border-zinc-200 rounded-md p-4">

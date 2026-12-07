@@ -29,6 +29,7 @@ use App\Shared\Exceptions\DomainException;
 use App\Shared\Exceptions\ImmutableDocumentException;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class TemuAcaraFlowTest extends TestCase
@@ -216,6 +217,16 @@ class TemuAcaraFlowTest extends TestCase
             ->get(route('agreements.pdf', $agreement))
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
+
+        // Invoice PDF + QR verification signed URL work
+        $this->actingAs($this->customer)
+            ->get(route('invoices.pdf', $dpInvoice))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $signedVerifyUrl = URL::signedRoute('invoices.verify', ['invoice' => $dpInvoice->id]);
+        $this->get($signedVerifyUrl)->assertOk()->assertSee($dpInvoice->invoice_number);
+        $this->get(route('invoices.verify', ['invoice' => $dpInvoice->id]))->assertForbidden();
     }
 
     public function test_agreement_amendment_and_task_cycle_prevention(): void

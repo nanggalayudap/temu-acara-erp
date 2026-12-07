@@ -5,6 +5,8 @@ namespace App\Modules\Finance\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Agreements\Models\Agreement;
 use App\Modules\Finance\Actions\CreateInvoiceAction;
+use App\Modules\Finance\Actions\GenerateInvoicePdfAction;
+use App\Modules\Finance\Actions\GenerateInvoiceQrAction;
 use App\Modules\Finance\Actions\IssueInvoiceAction;
 use App\Modules\Finance\Actions\RecordPaymentAction;
 use App\Modules\Finance\Actions\VoidInvoiceAction;
@@ -13,6 +15,7 @@ use App\Shared\Enums\InvoiceType;
 use App\Shared\Exceptions\DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -66,13 +69,35 @@ class InvoiceController extends Controller
         return redirect()->route('invoices.show', $invoice)->with('success', "Invoice {$invoice->invoice_number} berhasil dibuat.");
     }
 
-    public function show(Invoice $invoice): View
+    public function show(Invoice $invoice, GenerateInvoiceQrAction $generateQr): View
     {
         $this->authorize('view', $invoice);
 
         $invoice->load(['agreement.order', 'customer', 'issuer', 'voider', 'payments.recorder', 'payments.verifier']);
 
         return view('finance.invoices.show', [
+            'invoice' => $invoice,
+            'qrDataUri' => $generateQr->execute($invoice),
+            'verificationUrl' => $generateQr->verificationUrl($invoice),
+        ]);
+    }
+
+    public function downloadPdf(Invoice $invoice, GenerateInvoicePdfAction $action): Response
+    {
+        $this->authorize('view', $invoice);
+
+        return $action->execute($invoice)->download("{$invoice->invoice_number}.pdf");
+    }
+
+    public function verify(Request $request, Invoice $invoice): View
+    {
+        if (! $request->hasValidSignature()) {
+            abort(403, 'Tautan verifikasi invoice tidak valid.');
+        }
+
+        $invoice->load(['agreement', 'customer']);
+
+        return view('finance.invoices.verify', [
             'invoice' => $invoice,
         ]);
     }

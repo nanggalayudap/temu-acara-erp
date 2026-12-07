@@ -25,6 +25,8 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
+Route::get('/invoices/{invoice}/verify', [InvoiceController::class, 'verify'])->name('invoices.verify');
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -121,6 +123,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [InvoiceController::class, 'index'])->name('index');
         Route::post('/', [InvoiceController::class, 'store'])->name('store');
         Route::get('/{invoice}', [InvoiceController::class, 'show'])->name('show');
+        Route::get('/{invoice}/pdf', [InvoiceController::class, 'downloadPdf'])->name('pdf');
         Route::post('/{invoice}/issue', [InvoiceController::class, 'issue'])->name('issue');
         Route::post('/{invoice}/void', [InvoiceController::class, 'void'])->name('void');
         Route::post('/{invoice}/payments', [InvoiceController::class, 'recordPayment'])->name('payments.store');
