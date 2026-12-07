@@ -13,12 +13,9 @@
 </head>
 <body class="bg-[#F8F9FA] text-[#18181B] antialiased min-h-screen flex items-center justify-center p-4">
 <div class="w-full max-w-md bg-white border border-zinc-200 rounded-md p-6">
-    <div class="flex items-center gap-2.5 mb-6">
-        <span class="w-8 h-8 rounded bg-[#0F766E] text-white font-mono text-xs font-semibold flex items-center justify-center">TA</span>
-        <div>
-            <h1 class="text-base font-semibold text-zinc-900">Temu Acara</h1>
-            <p class="text-xs text-zinc-500">Sistem Operasional Event Organizer</p>
-        </div>
+    <div class="mb-6">
+        <h1 class="text-base font-semibold text-zinc-900">Temu Acara</h1>
+        <p class="text-xs text-zinc-500">Sistem Operasional Event Organizer</p>
     </div>
 
     @if (session('status'))

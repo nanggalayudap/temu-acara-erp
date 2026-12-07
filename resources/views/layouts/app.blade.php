@@ -23,12 +23,10 @@
 
     <!-- Sidebar -->
     <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-zinc-200 flex flex-col transition-transform duration-150 lg:translate-x-0 lg:static lg:inset-auto">
-        <div class="h-14 px-5 flex items-center justify-between border-b border-zinc-200">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded bg-[#0F766E] text-white font-mono text-xs font-semibold flex items-center justify-center">TA</span>
-                <span class="font-semibold text-sm tracking-tight text-zinc-900">Temu Acara</span>
+        <div class="h-14 px-5 flex items-center border-b border-zinc-200">
+            <a href="{{ route('dashboard') }}" class="font-semibold text-sm tracking-tight text-zinc-900">
+                Temu Acara
             </a>
-            <span class="text-[11px] font-mono text-zinc-500 border border-zinc-200 rounded px-1.5 py-0.5">ERP</span>
         </div>
 
         <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto text-sm">
@@ -151,6 +149,11 @@
 
             @yield('content')
         </main>
+
+        <footer class="border-t border-zinc-200 bg-white px-4 lg:px-6 py-3 text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>&copy; {{ date('Y') }} Temu Acara. Sistem Operasional Event Organizer.</span>
+            <span class="font-mono text-[11px] text-zinc-400">PostgreSQL · Modular Monolith</span>
+        </footer>
     </div>
 </div>
 </body>
